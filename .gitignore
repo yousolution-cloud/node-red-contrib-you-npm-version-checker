@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.tgz
+
+# Data folder - tracked but only contains placeholder files
+# Keep the folder tracked, but ignore runtime files
+data/node_modules/
+data/package-lock.json
+data/flows_cred.json
+data/.flows.json.backup
+data/.flows_cred.json.backup
+data/.config.*
+data/settings.js
+data/backup_data/
+data/lib/
+
+# Do NOT ignore flows.json (empty placeholder for version control)
+# To update: git add -f data/flows.json
+# data/flows.json is intentionally NOT ignored
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local

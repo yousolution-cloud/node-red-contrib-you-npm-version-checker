@@ -1,0 +1,234 @@
+[
+    {
+        "id": "npm-version-checker-example",
+        "type": "tab",
+        "label": "NPM Version Checker Example",
+        "disabled": false,
+        "info": "Example flow demonstrating npm-version-checker node usage"
+    },
+    {
+        "id": "inject-trigger",
+        "type": "inject",
+        "z": "npm-version-checker-example",
+        "name": "Trigger Check",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "x": 140,
+        "y": 100,
+        "wires": [
+            [
+                "npm-checker"
+            ]
+        ]
+    },
+    {
+        "id": "npm-checker",
+        "type": "npm-version-checker",
+        "z": "npm-version-checker-example",
+        "name": "Check Packages",
+        "packages": "lodash,express,axios,moment,request",
+        "interval": "60",
+        "checkOnStart": "true",
+        "updateOnDetect": "false",
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "debug-all"
+            ],
+            [
+                "debug-summary"
+            ],
+            [
+                "debug-outdated"
+            ]
+        ]
+    },
+    {
+        "id": "debug-all",
+        "type": "debug",
+        "z": "npm-version-checker-example",
+        "name": "All Results",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 650,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "debug-summary",
+        "type": "debug",
+        "z": "npm-version-checker-example",
+        "name": "Summary",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "summary",
+        "targetType": "msg",
+        "x": 650,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "debug-outdated",
+        "type": "debug",
+        "z": "npm-version-checker-example",
+        "name": "Outdated Only",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 650,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "inject-dynamic-packages",
+        "type": "inject",
+        "z": "npm-version-checker-example",
+        "name": "Dynamic Packages",
+        "topic": "",
+        "payload": "[\"lodash\", \"express\", \"axios\", \"moment\"]",
+        "payloadType": "json",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "npm-checker-dynamic"
+            ]
+        ]
+    },
+    {
+        "id": "npm-checker-dynamic",
+        "type": "npm-version-checker",
+        "z": "npm-version-checker-example",
+        "name": "Dynamic List",
+        "packages": "",
+        "interval": "60",
+        "checkOnStart": "false",
+        "updateOnDetect": "false",
+        "x": 360,
+        "y": 220,
+        "wires": [
+            [
+                "debug-dynamic"
+            ]
+        ]
+    },
+    {
+        "id": "debug-dynamic",
+        "type": "debug",
+        "z": "npm-version-checker-example",
+        "name": "Dynamic Results",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 600,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "inject-update",
+        "type": "inject",
+        "z": "npm-version-checker-example",
+        "name": "Update Package",
+        "topic": "",
+        "payload": "{\"update\": true, \"package\": \"lodash\"}",
+        "payloadType": "json",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "x": 140,
+        "y": 340,
+        "wires": [
+            [
+                "npm-checker-update"
+            ]
+        ]
+    },
+    {
+        "id": "npm-checker-update",
+        "type": "npm-version-checker",
+        "z": "npm-version-checker-example",
+        "name": "Update Lodash",
+        "packages": "lodash",
+        "interval": "3600",
+        "checkOnStart": "false",
+        "updateOnDetect": "false",
+        "x": 380,
+        "y": 340,
+        "wires": [
+            [
+                "debug-update"
+            ]
+        ]
+    },
+    {
+        "id": "debug-update",
+        "type": "debug",
+        "z": "npm-version-checker-example",
+        "name": "Update Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 620,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "template-header",
+        "type": "template",
+        "z": "npm-version-checker-example",
+        "name": "Header Info",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<h2>NPM Version Checker</h2>\n<p>Check your npm packages for updates</p>\n<ul>\n<li>Output 1: All results</li>\n<li>Output 2: Summary</li>\n<li>Output 3: Outdated packages</li>\n</ul>",
+        "x": 380,
+        "y": 440,
+        "wires": [
+            [
+                "debug-header"
+            ]
+        ]
+    },
+    {
+        "id": "debug-header",
+        "type": "debug",
+        "z": "npm-version-checker-example",
+        "name": "Info",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "targetType": "msg",
+        "x": 600,
+        "y": 440,
+        "wires": []
+    }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "node-red-contrib-npm-version-checker",
+  "version": "1.0.0",
+  "description": "Node-RED node to check npm package versions against the registry",
+  "main": "nodes/npm-version-checker.js",
+  "scripts": {
+    "test": "mocha test/*_spec.js",
+    "start": "node $RED_HOME/packages/node_modules/node-red/red.js --userDir .node-red --settings .node-red/settings.js",
+    "update": "PACKAGE_NAME=$(npm pack) && mv $PACKAGE_NAME ./data && cd data && rm -rf node_modules && npm i $PACKAGE_NAME && docker-compose restart",
+    "build": "npm pack",
+    "docker:start": "docker-compose up -d",
+    "docker:stop": "docker-compose down",
+    "docker:restart": "docker-compose restart",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": [

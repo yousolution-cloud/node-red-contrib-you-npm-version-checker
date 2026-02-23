@@ -1,0 +1,207 @@
+<!--
+  npm-version-checker.html
+  
+  Node-RED editor configuration panel for npm-version-checker node.
+  Provides UI for configuring package list, check interval, and options.
+-->
+
+<!-- Node Configuration Template -->
+<script type="text/html" data-template-name="npm-version-checker">
+    <!-- Node Name -->
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="npm version checker">
+    </div>
+    
+    <!-- Package List -->
+    <div class="form-row">
+        <label for="node-input-packages">
+            <i class="fa fa-cube"></i> Packages
+        </label>
+        <input type="text" id="node-input-packages" placeholder="lodash, express, axios">
+        <div class="form-tips">
+            <span>Comma-separated list of npm packages to monitor (e.g., "lodash, express, axios")</span>
+        </div>
+    </div>
+    
+    <!-- Check Interval -->
+    <div class="form-row">
+        <label for="node-input-interval">
+            <i class="fa fa-clock-o"></i> Check Interval (minutes)
+        </label>
+        <input type="number" id="node-input-interval" min="1" max="1440" value="60">
+        <div class="form-tips">
+            <span>How often to check for updates (1-1440 minutes). Set to 0 to disable.</span>
+        </div>
+    </div>
+    
+    <!-- Check on Start -->
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-input-checkOnStart" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-input-checkOnStart" style="width:70%;">
+            Check immediately on node start
+        </label>
+    </div>
+    
+    <!-- Update Options -->
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-input-updateOnDetect" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-input-updateOnDetect" style="width:70%;">
+            Auto-update outdated packages (not recommended for production)
+        </label>
+    </div>
+    
+    <!-- Help Text -->
+    <div class="form-row node-help">
+        <div style="background:#f0f0f0; padding:10px; border-radius:4px; margin-top:10px;">
+            <strong>Usage:</strong><br>
+            • Send any message to trigger an immediate check<br>
+            • Send <code>msg.packages</code> as array to update package list<br>
+            • Send <code>msg.update = true</code> and <code>msg.package = "name"</code> to update<br>
+            • Outputs: All results | Summary | Outdated only
+        </div>
+    </div>
+</script>
+
+<!-- Node Help Text (shown in Node-RED info panel) -->
+<script type="text/html" data-help-name="npm-version-checker">
+    <p>
+        <strong>NPM Version Checker Node</strong>
+    </p>
+    <p>
+        Monitors npm packages and checks if they are up-to-date with the npm registry.
+    </p>
+    
+    <h3>Features</h3>
+    <ul>
+        <li>Check multiple npm packages at once</li>
+        <li>Periodic automatic checking with configurable interval</li>
+        <li>Semver-based version comparison (major/minor/patch)</li>
+        <li>Programmatic package updates via messages</li>
+        <li>Status indicators in Node-RED editor</li>
+    </ul>
+    
+    <h3>Configuration</h3>
+    <dl class="message-properties">
+        <dt>Packages <span class="optional">(optional)</span></dt>
+        <dd>Comma-separated list of npm packages to monitor. Can also be set via input message.</dd>
+        
+        <dt>Check Interval <span class="optional">(optional)</span></dt>
+        <dd>How often to automatically check for updates (in minutes). Default: 60. Set to 0 to disable.</dd>
+        
+        <dt>Check on Start</dt>
+        <dd>When enabled, performs a version check immediately when the node starts.</dd>
+        
+        <dt>Auto-update</dt>
+        <dd>Automatically update outdated packages. <em>Use with caution in production!</em></dd>
+    </dl>
+    
+    <h3>Input Messages</h3>
+    <p>Send a message to trigger a check, or use these properties:</p>
+    <dl class="message-properties">
+        <dt>msg.packages <span class="optional">(optional)</span></dt>
+        <dd>Array of package names to check. Overrides configured packages.</dd>
+        
+        <dt>msg.update <span class="optional">(boolean)</span></dt>
+        <dd>Set to <code>true</code> to trigger a package update.</dd>
+        
+        <dt>msg.package <span class="optional">(string)</span></dt>
+        <dd>Package name to update (required when msg.update is true).</dd>
+    </dl>
+    
+    <h3>Output Messages</h3>
+    
+    <h4>Output 1: All Results</h4>
+    <p>Returns an array with all package check results:</p>
+    <pre>{
+  "payload": [
+    {
+      "package": "lodash",
+      "installed": "4.17.20",
+      "latest": "4.17.21",
+      "outdated": true,
+      "diff": "patch"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "outdated": 1,
+    "upToDate": 0,
+    "errors": 0
+  },
+  "timestamp": 1234567890
+}</pre>
+    
+    <h4>Output 2: Summary</h4>
+    <p>Summary information about the check:</p>
+    <pre>{
+  "payload": {...},
+  "packages": ["lodash"],
+  "timestamp": 1234567890
+}</pre>
+    
+    <h4>Output 3: Outdated Only</h4>
+    <p>Individual messages for each outdated package:</p>
+    <pre>{
+  "payload": {
+    "package": "lodash",
+    "installed": "4.17.20",
+    "latest": "4.17.21",
+    "outdated": true,
+    "diff": "patch"
+  },
+  "topic": "outdated:lodash"
+}</pre>
+    
+    <h3>Example Flow</h3>
+    <p>
+        See the <code>examples/flow.json</code> file for a complete example flow.
+    </p>
+    
+    <h3>Dependencies</h3>
+    <p>
+        This node requires the <code>semver</code> package for version comparison.
+        It is listed as a dependency in package.json.
+    </p>
+</script>
+
+<!-- Node Registration Script -->
+<script type="text/javascript">
+    (function() {
+        // Register the node type
+        RED.nodes.registerType('npm-version-checker', {
+            category: 'function',
+            color: '#E9967A',
+            defaults: {
+                name: { value: '' },
+                packages: { value: '' },
+                interval: { value: 60, validate: RED.validators.number() },
+                checkOnStart: { value: true },
+                updateOnDetect: { value: false }
+            },
+            inputs: 1,
+            outputs: 3,
+            outputLabels: ['All results', 'Summary', 'Outdated only'],
+            icon: 'font-awesome/fa-npm',
+            label: function() {
+                return this.name || 'npm version checker';
+            },
+            labelStyle: function() {
+                return this.name ? 'node_label_italic' : '';
+            },
+            oneditprepare: function() {
+                // Validate interval input
+                $('#node-input-interval').on('change', function() {
+                    var val = parseInt($(this).val(), 10);
+                    if (val < 1) {
+                        $(this).val(1);
+                    } else if (val > 1440) {
+                        $(this).val(1440);
+                    }
+                });
+            }
+        });
+    })();
+</script>
