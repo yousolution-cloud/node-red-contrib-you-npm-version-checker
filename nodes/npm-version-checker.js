@@ -126,23 +126,33 @@ module.exports = function(RED) {
          */
         function getInstalledVersion(packageName) {
             try {
-                // Try to get version from npm CLI (more reliable for dependencies)
-                const result = execSync(`npm list ${packageName} --depth=0 --json`, {
-                    encoding: 'utf8',
-                    timeout: 10000,
-                    stdio: ['pipe', 'pipe', 'pipe']
-                });
+                const fs = require('fs');
+                const path = require('path');
                 
-                const npmList = JSON.parse(result);
-                const deps = { ...npmList.dependencies, ...npmList.devDependencies };
+                // Check multiple possible locations for node_modules
+                const possiblePaths = [
+                    '/data',
+                    process.cwd(),
+                    process.env.HOME + '/.node-red',
+                    '/usr/src/node-red'
+                ];
                 
-                if (deps[packageName]) {
-                    return deps[packageName].version || semver.valid(semver.coerce(deps[packageName].version));
+                for (const userDir of possiblePaths) {
+                    const packageJsonPath = path.join(userDir, 'node_modules', packageName, 'package.json');
+                    try {
+                        if (fs.existsSync(packageJsonPath)) {
+                            const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
+                            return packageJson.version || null;
+                        }
+                    } catch (e) {
+                        // Try next path
+                        continue;
+                    }
                 }
                 
                 return null;
             } catch (e) {
-                // Package not installed or npm command failed
+                // Package not installed or read failed
                 node.warn(`Could not get installed version for "${packageName}": ${e.message}`);
                 return null;
             }
@@ -227,11 +237,14 @@ module.exports = function(RED) {
         async function performCheck() {
             const packages = node.packages;
             
+            node.log(`performCheck called with packages: ${JSON.stringify(packages)}`);
+            
             if (!packages || packages.length === 0) {
                 updateStatus('no packages configured', 'No packages', 'yellow');
+                node.warn('No packages configured for version check');
                 return;
             }
-            
+
             updateStatus(`checking ${packages.length} package(s)...`, 'Checking...', 'blue');
             
             try {
@@ -239,7 +252,9 @@ module.exports = function(RED) {
                 
                 // Check all packages
                 for (const pkg of packages) {
+                    node.log(`Checking package: ${pkg}`);
                     const result = await checkPackage(pkg);
+                    node.log(`Result for ${pkg}: installed=${result.installed}, latest=${result.latest}, outdated=${result.outdated}`);
                     results.push(result);
                     
                     // Handle auto-update if enabled
@@ -272,10 +287,19 @@ module.exports = function(RED) {
                     }
                 };
                 
-                // Send to all outputs
-                node.send([msg, null]);
+                // Send to all 3 outputs
+                // Output 0: All packages results
+                // Output 1: Summary only
+                // Output 2: Outdated packages only
+                const summaryMsg = {
+                    payload: {
+                        total: results.length,
+                        outdated: outdatedCount,
+                        upToDate: results.length - outdatedCount,
+                        errors: results.filter(r => r.error).length
+                    }
+                };
                 
-                // Also send individual messages for each outdated package
                 const outdatedMsgs = results
                     .filter(r => r.outdated)
                     .map(r => ({
@@ -284,9 +308,8 @@ module.exports = function(RED) {
                         timestamp: Date.now()
                     }));
                 
-                if (outdatedMsgs.length > 0) {
-                    node.send([null, outdatedMsgs]);
-                }
+                // Send to outputs: [all results, summary, outdated only]
+                node.send([msg, summaryMsg, outdatedMsgs]);
                 
             } catch (e) {
                 updateStatus('check failed', `Error: ${e.message}`, 'red');
@@ -449,15 +472,14 @@ module.exports = function(RED) {
         // Default node properties
         defaults: {
             name: { value: '' },
-            packages: { value: '', validate: RED.validators.typedInput('packagesType') },
-            interval: { value: 60, validate: RED.validators.number() },
+            packages: { value: '' },
+            interval: { value: 60, validate: function(v) { return !isNaN(parseInt(v)); } },
             checkOnStart: { value: true },
             updateOnDetect: { value: false }
         },
-        // Node category and icon
+        // Node category
         category: 'function',
         color: '#E9967A',
-        icon: 'font-awesome/fa-npm',
         // Input/output configuration
         inputs: 1,
         outputs: 3,
@@ -476,15 +498,6 @@ module.exports = function(RED) {
         // Label style
         labelStyle: function() {
             return this.name ? 'node_label_italic' : '';
-        },
-        // Edit configuration
-        oneditprepare: function() {
-            // Initialize typed input for packages
-            $("#node-input-packages").typedInput({
-                type: "str",
-                types: ["str"],
-                default: "str"
-            });
         }
     });
     
