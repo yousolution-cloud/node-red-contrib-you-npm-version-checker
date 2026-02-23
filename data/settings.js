@@ -64,18 +64,6 @@ module.exports = {
     /** Export settings */
     exportGlobalContextKeys: false,
 
-    /** Security */
-    adminAuth: {
-        type: 'credentials',
-        users: [
-            {
-                username: 'admin',
-                password: '$2a$08$8QqV7x8QqV7x8QqV7x8QqV7x8QqV7x8QqV7x8QqV7x8QqV7x8QqV7x', // password: node-red
-                permissions: '*'
-            }
-        ]
-    },
-
     /** HTTPS configuration (optional) */
     // https: {
     //     key: require('fs').readFileSync('/data/key.pem'),
