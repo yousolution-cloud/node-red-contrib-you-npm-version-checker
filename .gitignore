@@ -21,6 +21,9 @@ data/.config.*
 data/settings.js
 data/backup_data/
 data/lib/
+data/flows.json
+data/package.json
+data/.npm/
 
 # Do NOT ignore flows.json (empty placeholder for version control)
 # To update: git add -f data/flows.json
