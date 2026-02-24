@@ -38,3 +38,7 @@ data/.npm/
 # Environment
 .env
 .env.local
+
+# Generated
+.npmignore
+.opencode/
