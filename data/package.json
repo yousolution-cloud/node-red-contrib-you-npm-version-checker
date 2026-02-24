@@ -1,9 +1,0 @@
-{
-    "name": "node-red-project",
-    "description": "A Node-RED Project for testing npm-version-checker",
-    "version": "0.0.1",
-    "private": true,
-    "dependencies": {
-        "node-red-contrib-npm-version-checker": "file:../node-red-contrib-npm-version-checker-1.0.0.tgz"
-    }
-}
