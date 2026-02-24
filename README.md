@@ -1,6 +1,6 @@
-# node-red-contrib-npm-version-checker
+# node-red-contrib-you-npm-version-checker
 
-[![NPM version](https://badge.fury.io/js/node-red-contrib-npm-version-checker.svg)](https://www.npmjs.com/package/node-red-contrib-npm-version-checker)
+[![NPM version](https://badge.fury.io/js/node-red-contrib-you-npm-version-checker.svg)](https://www.npmjs.com/package/node-red-contrib-you-npm-version-checker)
 [![Node-RED](https://img.shields.io/badge/Node--RED-compatible-brightgreen.svg)](https://nodered.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -22,7 +22,7 @@ This node monitors npm packages and compares their installed versions with the l
 
 ```bash
 cd ~/.node-red
-npm install node-red-contrib-npm-version-checker
+npm install node-red-contrib-you-npm-version-checker
 ```
 
 Then restart Node-RED.
@@ -97,8 +97,8 @@ The `data/` folder contains:
 
 ```bash
 cd ~/.node-red/nodes
-git clone https://github.com/yourusername/node-red-contrib-npm-version-checker.git
-cd node-red-contrib-npm-version-checker
+git clone https://github.com/yourusername/node-red-contrib-you-npm-version-checker.git
+cd node-red-contrib-you-npm-version-checker
 npm install
 ```
 
@@ -301,7 +301,7 @@ npm test
 ### Project Structure
 
 ```
-node-red-contrib-npm-version-checker/
+node-red-contrib-you-npm-version-checker/
 ├── nodes/
 │   ├── npm-version-checker.js   # Main node implementation
 │   └── npm-version-checker.html # Editor configuration

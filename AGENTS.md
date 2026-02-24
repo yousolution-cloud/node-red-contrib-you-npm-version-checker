@@ -4,7 +4,7 @@ This file provides guidelines and commands for agents working on this Node-RED c
 
 ## Project Overview
 
-- **Project**: node-red-contrib-npm-version-checker
+- **Project**: node-red-contrib-you-npm-version-checker
 - **Type**: Node-RED custom node (JavaScript only, no TypeScript)
 - **Test Framework**: Mocha with node-red-node-test-helper
 - **Node-RED Version**: 3.x compatible

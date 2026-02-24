@@ -1,12 +1,12 @@
 {
-  "name": "node-red-contrib-npm-version-checker",
+  "name": "node-red-contrib-you-npm-version-checker",
   "version": "1.0.0",
   "description": "Node-RED node to check npm package versions against the registry",
   "main": "nodes/npm-version-checker.js",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/node-red-contrib-npm-version-checker"
+    "url": "https://github.com/yourusername/node-red-contrib-you-npm-version-checker"
   },
   "keywords": [
     "node-red",
