@@ -333,14 +333,21 @@ module.exports = function(RED) {
         function updatePackage(packageName, callback) {
             updateStatus(`updating ${packageName}...`, `Updating ${packageName}...`, 'blue');
             
-            const installCmd = `npm install ${packageName}@latest`;
-            node.log(`Executing: ${installCmd}`);
+            const installCmd = `npm install ${packageName}@latest --save`;
+            
+            // Use /data as working directory (Node-RED userDir in Docker)
+            const workingDir = '/data';
+            
+            node.log(`Executing: ${installCmd} in ${workingDir}`);
+            node.log(`Current directory: ${process.cwd()}`);
             
             exec(installCmd, {
-                cwd: process.env.NODE_RED_HOME || process.cwd(),
+                cwd: workingDir,
                 timeout: 300000, // 5 minutes timeout
                 encoding: 'utf8'
             }, (error, stdout, stderr) => {
+                node.log(`npm stdout: ${stdout}`);
+                node.log(`npm stderr: ${stderr}`);
                 if (error) {
                     node.error(`Update failed for ${packageName}: ${error.message}`);
                     updateStatus('update failed', `Failed: ${packageName}`, 'red');
