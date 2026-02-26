@@ -16,7 +16,7 @@
     "update",
     "packages"
   ],
-  "author": "Andrea Trentin <andrea@example.com>",
+  "author": "Andrea Trentin <andrea.trentin@yousolution.cloud>",
   "node-red": {
     "nodes": {
       "npm-version-checker": "nodes/npm-version-checker.js"
