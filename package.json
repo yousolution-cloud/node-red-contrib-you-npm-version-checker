@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/node-red-contrib-you-npm-version-checker"
+    "url": "git+https://github.com/yousolution-cloud/node-red-contrib-you-npm-version-checker.git"
   },
   "keywords": [
     "node-red",
@@ -16,7 +16,7 @@
     "update",
     "packages"
   ],
-  "author": "Your Name <your.email@example.com>",
+  "author": "Andrea Trentin <andrea@example.com>",
   "node-red": {
     "nodes": {
       "npm-version-checker": "nodes/npm-version-checker.js"
@@ -24,6 +24,9 @@
   },
   "dependencies": {
     "semver": "^7.5.4"
+  },
+  "peerDependencies": {
+    "node-red": ">=3.0.0"
   },
   "devDependencies": {
     "node-red": "^3.1.0",
