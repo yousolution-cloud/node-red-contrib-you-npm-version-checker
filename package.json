@@ -1,5 +1,5 @@
 {
-  "name": "node-red-contrib-you-npm-version-checker",
+  "name": "@yousolution/node-red-contrib-you-npm-version-checker",
   "version": "1.0.0",
   "description": "Node-RED node to check npm package versions against the registry",
   "main": "nodes/npm-version-checker.js",
